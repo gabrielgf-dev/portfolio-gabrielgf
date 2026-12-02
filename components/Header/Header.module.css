@@ -1,0 +1,23 @@
+.header {
+  width: 100%;
+  padding: 28px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  color: var(--muted);
+}
+
+.nav a:hover {
+  color: var(--accent);
+}

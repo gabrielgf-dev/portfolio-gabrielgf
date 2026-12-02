@@ -1,0 +1,41 @@
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+.shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.circle {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(0, 255, 157, 0.4);
+  border-radius: 50%;
+  top: 120px;
+  right: 10%;
+}
+
+.square {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  top: 300px;
+  right: 25%;
+  transform: rotate(18deg);
+}
+
+.diamond {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  bottom: 140px;
+  right: 15%;
+  transform: rotate(45deg);
+}
+

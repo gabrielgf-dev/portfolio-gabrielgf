@@ -1,0 +1,31 @@
+.projects {
+  padding: 120px 8%;
+}
+
+.header {
+  margin-bottom: 80px;
+}
+
+.header span {
+  color: var(--accent);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+}
+
+.header h2 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  margin: 12px 0;
+  text-transform: uppercase;
+}
+
+.header p {
+  max-width: 600px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
