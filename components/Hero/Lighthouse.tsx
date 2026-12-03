@@ -12,6 +12,7 @@ const domain = "gabrielgf.dev";
 const lantern = { x: 136, y: 101 };
 const towerOffsetY = 24;
 type Point = { x: number; y: number };
+type Palette = { matrixLight: string; domainLight: string };
 
 const domainCells = new Map<number, string>();
 const domainDirections = [
@@ -33,12 +34,17 @@ for (const { column, row, dx, dy } of domainDirections) {
 const glyphs = Array.from({ length: columns * rows }, (_, index) => ({
   x: 20 + (index % columns) * 20,
   y: 18 + Math.floor(index / columns) * 18,
+  isDomain: domainCells.has(index),
   character:
     domainCells.get(index) ??
     alphabet[(index * 17 + Math.floor(index / 13)) % alphabet.length]
 }));
 
-function drawScene(context: CanvasRenderingContext2D, pointer: Point | null) {
+function drawScene(
+  context: CanvasRenderingContext2D,
+  pointer: Point | null,
+  palette: Palette
+) {
   context.fillStyle = "#271c27";
   context.fillRect(0, 0, width, height);
   context.font = "bold 14px monospace";
@@ -51,7 +57,7 @@ function drawScene(context: CanvasRenderingContext2D, pointer: Point | null) {
   const length = Math.hypot(dx, dy);
   const direction = length > 16 ? { x: dx / length, y: dy / length } : null;
 
-  for (const { x, y, character } of glyphs) {
+  for (const { x, y, character, isDomain } of glyphs) {
     context.fillStyle = "#695462";
     context.fillText(character, x, y);
     if (!direction) continue;
@@ -67,10 +73,13 @@ function drawScene(context: CanvasRenderingContext2D, pointer: Point | null) {
     const light = falloff ** 1.2 * Math.max(0.36, 1 - forward / 530);
     if (light < 0.025) continue;
 
-    context.shadowColor = "#ff985c";
+    const lightColor = isDomain ? palette.domainLight : palette.matrixLight;
+    context.shadowColor = lightColor;
     context.shadowBlur = light * 8;
-    context.fillStyle = `rgba(255, 202, 148, ${Math.min(1, light * 1.4)})`;
+    context.globalAlpha = Math.min(1, light * 1.4);
+    context.fillStyle = lightColor;
     context.fillText(character, x, y);
+    context.globalAlpha = 1;
     context.shadowBlur = 0;
   }
 
@@ -149,6 +158,12 @@ export default function Lighthouse() {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
+    const theme = getComputedStyle(canvas);
+    const palette = {
+      matrixLight: theme.getPropertyValue("--matrix-light").trim(),
+      domainLight: theme.getPropertyValue("--domain-light").trim()
+    };
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scale = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 3);
     canvas.width = width * scale;
@@ -160,7 +175,7 @@ export default function Lighthouse() {
 
     const render = () => {
       frame = 0;
-      drawScene(context, pointer);
+      drawScene(context, pointer, palette);
     };
 
     const schedule = () => {

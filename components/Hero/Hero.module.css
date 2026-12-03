@@ -43,6 +43,9 @@
 }
 
 .lighthouse {
+  --matrix-light: #ffca94;
+  --domain-light: #dcb8ff;
+
   display: block;
   width: 100%;
   max-width: 720px;
