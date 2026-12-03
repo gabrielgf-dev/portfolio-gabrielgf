@@ -12,11 +12,15 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"]
 });
 
+const siteUrl = "https://portifgabrielgf-dev.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Gabriel Goldoni Flores | Desenvolvedor de Software",
   description:
     "Portfólio de Gabriel Goldoni Flores com projetos de desenvolvimento web, dados, inteligência artificial e automação.",
   openGraph: {
+    url: siteUrl,
     type: "website",
     locale: "pt_BR",
     title: "Gabriel Goldoni Flores | Desenvolvedor de Software",
