@@ -4,21 +4,29 @@ import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin"],
+  subsets: ["latin"]
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
+  subsets: ["latin"]
 });
 
 export const metadata: Metadata = {
-  title: "Gabriel Flores | Desenvolvedor Front-End",
-  description: "Portfólio de Gabriel Flores, desenvolvedor front-end.",
+  title: "Gabriel Goldoni Flores | Desenvolvedor de Software",
+  description:
+    "Portfólio de Gabriel Goldoni Flores com projetos de desenvolvimento web, dados, inteligência artificial e automação.",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    title: "Gabriel Goldoni Flores | Desenvolvedor de Software",
+    description:
+      "Projetos de desenvolvimento web, dados, inteligência artificial e automação."
+  }
 };
 
 export default function RootLayout({
-  children,
+  children
 }: Readonly<{
   children: React.ReactNode;
 }>) {

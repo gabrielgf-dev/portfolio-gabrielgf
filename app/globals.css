@@ -1,20 +1,66 @@
 :root {
-  --bg: #fff8f4;
+  /* Cores principais */
+  color-scheme: dark;
+  --bg: #1c151d;
+  --surface: #271c27;
+  --surface-strong: #342632;
+  --matrix-bg: #271c27;
 
-  --surface: #ffffff;
-  --surface-strong: #fff1e8;
+  --text: #faede7;
+  --muted: #cbb7c4;
+  --accent: #ffba92;
+  --accent-hover: #ffd2b7;
+  --on-accent: #281a25;
+  --border: #624654;
 
-  --text: #2b1d29;
-  --muted: #6f6070;
+  /* Espaçamentos */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
 
-  --accent: #ff7a3d;
-  --secondary: #ff4fa3;
-  --yellow: #ffd166;
+  /* Arredondamento das bordas */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
 
-  --border: #f2d4d9;
+  /* Bordas */
+  --border-width: 1px;
+  --border-default: var(--border-width) solid var(--border);
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.15);
+
+  /* Layout */
+  --container-max: 1440px;
+  --container-padding: clamp(16px, 5vw, 80px);
+  --touch-target: 44px;
+
+  /* Tipografia responsiva */
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-h3: clamp(1.5rem, 3vw, 2.5rem);
+  --font-size-h2: clamp(2rem, 5vw, 4rem);
+  --font-size-h1: clamp(2.5rem, 8vw, 6rem);
+
+  /* Animações */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
 }
 
-* {
+/* Reset global */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -24,36 +70,97 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
 
   background:
-    radial-gradient(
-      circle at 15% 20%,
-      rgba(255, 122, 61, 0.18),
-      transparent 25%
-    ),
-    radial-gradient(
-      circle at 85% 15%,
-      rgba(255, 79, 163, 0.18),
-      transparent 25%
-    ),
-    radial-gradient(
-      circle at 50% 100%,
-      rgba(255, 209, 102, 0.12),
-      transparent 30%
-    ),
-    #fff8f4;
+    radial-gradient(ellipse at 78% 12%, #724f5c35, transparent 45rem),
+    radial-gradient(ellipse at 10% 52%, #5b37452b, transparent 52rem), var(--bg);
 
   color: var(--text);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
+/* Tipografia */
 h1,
 h2,
 h3,
 .logo {
   font-family: var(--font-space-grotesk), Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Imagens responsivas */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Elementos interativos */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  min-height: var(--touch-target);
+}
+
+/* Acessibilidade */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Container reutilizável */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  :root {
+    --container-padding: 16px;
+  }
+}
+
+/* Preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -3,13 +3,7 @@
     "id": "automarketing",
     "title": "Equimape AutoMarketing",
     "description": "Assistente de IA para classificar imagens, gerar conteúdo e organizar publicações. Demonstração com dados simulados.",
-    "technologies": [
-      "React",
-      "Node.js",
-      "Express",
-      "SQLite",
-      "Gemini API"
-    ],
+    "technologies": ["React", "Node.js", "Express", "SQLite", "Gemini API"],
     "link": "https://avequimapemarketing.vercel.app",
     "label": "Demonstração"
   },
@@ -17,12 +11,7 @@
     "id": "mural-delmar",
     "title": "Mural Delmar",
     "description": "Plataforma ambiental com painel administrativo, gerenciamento de conteúdo e armazenamento de imagens e vídeos.",
-    "technologies": [
-      "Node.js",
-      "REST API",
-      "Supabase",
-      "PostgreSQL"
-    ],
+    "technologies": ["Node.js", "REST API", "Supabase", "PostgreSQL"],
     "link": "https://mural-delmar-beta.vercel.app",
     "github": "https://github.com/gabrielgf-dev/mural-delmar"
   },
@@ -30,13 +19,7 @@
     "id": "fernanda",
     "title": "Portfólio Fernanda",
     "description": "Aplicação Full Stack com autenticação, gerenciamento de projetos e armazenamento em nuvem.",
-    "technologies": [
-      "React",
-      "Express",
-      "PostgreSQL",
-      "Supabase",
-      "JWT"
-    ],
+    "technologies": ["React", "Express", "PostgreSQL", "Supabase", "JWT"],
     "link": "https://portfolio-fernanda-chi.vercel.app",
     "github": "https://github.com/gabrielgf-dev/Portif-PsiFernandaGoldoniFlores",
     "fallback": "/portifoliopsi.png"
@@ -45,11 +28,7 @@
     "id": "cadastro",
     "title": "Cadastro Delmar",
     "description": "Protótipo de cadastro para iniciativas ambientais.",
-    "technologies": [
-      "Next.js",
-      "TypeScript",
-      "React"
-    ],
+    "technologies": ["Next.js", "TypeScript", "React"],
     "link": "https://cadastro-delmar.vercel.app",
     "github": "https://github.com/gabrielgf-dev/cadastro-delmar",
     "label": "Demonstração",
@@ -59,11 +38,7 @@
     "id": "catalogo",
     "title": "Catálogo Equimape",
     "description": "Demonstração de catálogo digital de produtos para atendimento comercial.",
-    "technologies": [
-      "React",
-      "Vite",
-      "Styled Components"
-    ],
+    "technologies": ["React", "Vite", "Styled Components"],
     "link": "https://catalogo-equimape-demo.vercel.app",
     "github": "https://github.com/gabrielgf-dev/Catalog-EquimapeEscritorioparaEstudantes",
     "label": "Demonstração",
@@ -73,11 +48,9 @@
     "id": "brug",
     "title": "Portfólio Fotográfico Brug",
     "description": "Portfólio web para exposição de trabalhos fotográficos.",
-    "technologies": [
-      "Next.js",
-      "TypeScript",
-      "React"
-    ],
+    "technologies": ["Next.js", "TypeScript", "React"],
+    "link": "https://portifolio-fotografobrug.vercel.app",
+    "previewWaitForHidden": ".loader",
     "github": "https://github.com/gabrielgf-dev/portifolio-fotografobrug"
   }
 ]

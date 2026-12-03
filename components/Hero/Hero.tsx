@@ -1,31 +1,41 @@
+import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Lighthouse from "./Lighthouse";
 import styles from "./Hero.module.css";
 
+const portrait = "/perfil.webp";
+
 export default function Hero() {
+  const hasPortrait = existsSync(
+    join(process.cwd(), "public", portrait.slice(1))
+  );
+
   return (
-    <section className={styles.hero}>
-      <div className={styles.left}>
-        <p className={styles.tag}>PORTFÓLIO FRONT-END</p>
-
-        <h1>
-          GABRIEL
-          <br />
-          FLORES
-        </h1>
-
-        <p className={styles.description}>
-          Desenvolvendo interfaces modernas, responsivas e com foco em
-          experiência do usuário.
-        </p>
-
-      </div>
-
-      <div className={styles.right}>
-        <div className={styles.visual}>
-          <div className={styles.visual}>
-  
-</div>
+    <section className={`container ${styles.hero}`} aria-labelledby="nome">
+      <div>
+        <div className={styles.portrait}>
+          {hasPortrait ? (
+            <Image
+              src={portrait}
+              alt="Retrato de Gabriel Goldoni Flores"
+              fill
+              sizes="112px"
+            />
+          ) : (
+            <span aria-hidden="true">GF</span>
+          )}
         </div>
+        <p className={styles.title}>Desenvolvedor de Software</p>
+        <h1 id="nome">Gabriel Goldoni Flores</h1>
+        <p className={styles.subtitle}>
+          Desenvolvimento Web • Dados • Inteligência Artificial e Automação
+        </p>
+        <a className={styles.action} href="#projetos">
+          Ver projetos
+        </a>
       </div>
+      <Lighthouse />
     </section>
   );
 }

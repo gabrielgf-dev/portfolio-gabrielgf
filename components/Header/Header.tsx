@@ -2,19 +2,18 @@ import styles from "./Header.module.css";
 
 export default function Header() {
   return (
-    <header className={styles.header}>
-      <div className={styles.logo}>DEV.GABRIEL</div>
+    <header className={`container ${styles.header}`}>
+      <a href="#conteudo" className={styles.skip}>
+        Pular para o conteúdo
+      </a>
+      <a href="#nome" className={styles.logo}>
+        Gabriel GF
+      </a>
 
-      <nav className={styles.nav}>
+      <nav className={styles.nav} aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
-        <a
-          href="https://github.com/gabrielgf-dev"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub
-        </a>
       </nav>
     </header>
   );

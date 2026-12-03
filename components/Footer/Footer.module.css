@@ -1,3 +1,31 @@
 .footer {
-  padding: 40px 24px;
+  padding-block: var(--space-2xl);
+  border-top: var(--border-default);
+}
+
+.footer h2 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: var(--font-size-sm);
 }

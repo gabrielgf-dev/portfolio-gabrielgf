@@ -1,41 +1,89 @@
-.content {
+.hero {
+  padding-block: clamp(48px, 7vw, 104px) var(--space-3xl);
+  display: grid;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.hero h1 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+  margin: var(--space-sm) 0 var(--space-md);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.title {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.subtitle {
+  margin: 0 0 var(--space-xl);
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.375rem);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.action:hover {
+  background: var(--accent-hover);
+}
+
+.lighthouse {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-xl);
+  background: var(--matrix-bg);
+  border: var(--border-default);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
+    gap: clamp(28px, 4vw, 64px);
+  }
+
+  .lighthouse {
+    justify-self: end;
+  }
+}
+
+.portrait {
   position: relative;
-  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(84px, 8vw, 112px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--border);
+  color: var(--accent);
+  font:
+    700 clamp(1.5rem, 2.5vw, 2rem) / 1 var(--font-space-grotesk),
+    sans-serif;
+  letter-spacing: -0.04em;
 }
 
-.shapes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.portrait img {
+  object-fit: cover;
+  object-position: center 35%;
 }
-
-.circle {
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 1px solid rgba(0, 255, 157, 0.4);
-  border-radius: 50%;
-  top: 120px;
-  right: 10%;
-}
-
-.square {
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  top: 300px;
-  right: 25%;
-  transform: rotate(18deg);
-}
-
-.diamond {
-  position: absolute;
-  width: 90px;
-  height: 90px;
-  border: 1px solid rgba(0, 255, 157, 0.3);
-  bottom: 140px;
-  right: 15%;
-  transform: rotate(45deg);
-}
-

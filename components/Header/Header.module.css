@@ -1,23 +1,42 @@
 .header {
-  width: 100%;
-  padding: 28px 8%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  column-gap: var(--space-lg);
+  padding-block: var(--space-sm);
 }
 
 .logo {
-  font-weight: 900;
-  letter-spacing: 0.12em;
   color: var(--accent);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 700;
+}
+
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
 }
 
 .nav {
   display: flex;
-  gap: 28px;
-  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 0 var(--space-md);
 }
 
 .nav a:hover {
   color: var(--accent);
+  text-decoration: underline;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  padding-inline: var(--space-md);
+  background: var(--surface);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
 }
