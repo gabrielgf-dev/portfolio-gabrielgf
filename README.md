@@ -1,8 +1,22 @@
 # Portfólio de Gabriel Goldoni Flores
 
-Portfólio profissional em Next.js com projetos de desenvolvimento web, dados, inteligência artificial e automação.
+Portfólio profissional com projetos de desenvolvimento web, dados, inteligência artificial e automação.
 
-## Desenvolvimento local
+## Demonstração e status
+
+[Portfólio publicado](https://portifgabrielgf-dev.vercel.app/)
+
+## Funcionalidades
+
+- Vitrine de projetos com prévias e links para demonstrações e código-fonte.
+- Farol interativo em Canvas 2D com suporte a mouse e toque.
+- Seções sobre experiência profissional, competências e contato.
+
+## Tecnologias
+
+Next.js, React, TypeScript, CSS Modules e Playwright para capturar as prévias.
+
+## Como rodar
 
 ```sh
 npm ci
