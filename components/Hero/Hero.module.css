@@ -48,18 +48,19 @@
 
   display: block;
   width: 100%;
-  max-width: 720px;
+  max-width: var(--matrix-max-width);
   height: auto;
   aspect-ratio: 3 / 2;
+  touch-action: pan-y pinch-zoom;
   border-radius: var(--radius-xl);
-  background: var(--matrix-bg);
-  border: var(--border-default);
+  background: transparent;
+  border: none;
 }
 
 @media (min-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.32fr);
-    gap: clamp(28px, 4vw, 64px);
+    gap: var(--hero-column-gap);
   }
 
   .lighthouse {

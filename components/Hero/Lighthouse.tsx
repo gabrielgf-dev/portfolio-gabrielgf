@@ -45,8 +45,7 @@ function drawScene(
   pointer: Point | null,
   palette: Palette
 ) {
-  context.fillStyle = "#271c27";
-  context.fillRect(0, 0, width, height);
+  context.clearRect(0, 0, width, height);
   context.font = "bold 14px monospace";
   context.textAlign = "center";
   context.textBaseline = "middle";
@@ -172,6 +171,7 @@ export default function Lighthouse() {
 
     let frame = 0;
     let pointer: Point | null = null;
+    let touchActive = false;
 
     const render = () => {
       frame = 0;
@@ -183,7 +183,8 @@ export default function Lighthouse() {
     };
 
     const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch" || reducedMotion.matches) return;
+      if (reducedMotion.matches || !event.isPrimary) return;
+      touchActive = event.pointerType === "touch";
       const rect = canvas.getBoundingClientRect();
       const x = ((event.clientX - rect.left) / rect.width) * width;
       const y = ((event.clientY - rect.top) / rect.height) * height;
@@ -192,19 +193,52 @@ export default function Lighthouse() {
     };
 
     const reset = () => {
+      touchActive = false;
       pointer = null;
       schedule();
     };
 
+    const leave = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") reset();
+    };
+    const resetTouch = () => {
+      if (touchActive) reset();
+    };
+
+    const body = document.body;
+    const syncMatrixCut = () => {
+      const rect = canvas.getBoundingClientRect();
+      const top = rect.top - body.getBoundingClientRect().top;
+      const topClearance = (10 / height) * rect.height;
+      body.style.setProperty("--matrix-cut-top", `${top + topClearance}px`);
+      body.style.setProperty("--matrix-cut-bottom", `${top + rect.height}px`);
+    };
+
+    const observer = new ResizeObserver(syncMatrixCut);
+    observer.observe(body);
+    const hero = canvas.parentElement;
+    if (hero) observer.observe(hero);
+    observer.observe(canvas);
+    window.addEventListener("resize", syncMatrixCut);
+    syncMatrixCut();
+
     render();
+    canvas.addEventListener("pointerdown", move);
     canvas.addEventListener("pointermove", move);
-    canvas.addEventListener("pointerleave", reset);
+    canvas.addEventListener("pointerleave", leave);
+    window.addEventListener("scroll", resetTouch, { passive: true });
     canvas.addEventListener("pointercancel", reset);
     reducedMotion.addEventListener("change", reset);
 
     return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncMatrixCut);
+      body.style.removeProperty("--matrix-cut-top");
+      body.style.removeProperty("--matrix-cut-bottom");
+      canvas.removeEventListener("pointerdown", move);
       canvas.removeEventListener("pointermove", move);
-      canvas.removeEventListener("pointerleave", reset);
+      canvas.removeEventListener("pointerleave", leave);
+      window.removeEventListener("scroll", resetTouch);
       canvas.removeEventListener("pointercancel", reset);
       reducedMotion.removeEventListener("change", reset);
       cancelAnimationFrame(frame);

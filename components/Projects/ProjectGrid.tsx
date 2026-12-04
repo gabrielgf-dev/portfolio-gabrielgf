@@ -24,7 +24,7 @@ export default function ProjectGrid({ children }: { children: ReactNode }) {
             observer.unobserve(card);
           });
       },
-      { threshold: 0.15 }
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
     );
 
     cards.forEach((card) => observer.observe(card));

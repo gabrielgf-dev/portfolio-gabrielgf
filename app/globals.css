@@ -4,7 +4,6 @@
   --bg: #1c151d;
   --surface: #271c27;
   --surface-strong: #342632;
-  --matrix-bg: #271c27;
 
   --text: #faede7;
   --muted: #cbb7c4;
@@ -41,6 +40,8 @@
   /* Layout */
   --container-max: 1440px;
   --container-padding: clamp(16px, 5vw, 80px);
+  --matrix-max-width: 720px;
+  --hero-column-gap: clamp(28px, 4vw, 64px);
   --touch-target: 44px;
 
   /* Tipografia responsiva */
@@ -69,6 +70,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   min-height: 100vh;
 
@@ -81,6 +84,52 @@ body {
     radial-gradient(ellipse at 10% 52%, #5b37452b, transparent 52rem), var(--bg);
 
   color: var(--text);
+}
+
+/* Faixa decorativa da matriz */
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: var(--container-padding);
+  width: min(
+    var(--matrix-max-width),
+    calc(100% - 2 * var(--container-padding))
+  );
+  background: url("/matrix-tile.png") repeat-y top center / 100% auto;
+  mask-image:
+    linear-gradient(to right, transparent, #000 4% 92%, transparent),
+    linear-gradient(
+      to bottom,
+      #000 calc(var(--matrix-cut-top, 0px) - 4px),
+      transparent var(--matrix-cut-top, 0px) var(--matrix-cut-bottom, 0px),
+      #000 calc(var(--matrix-cut-bottom, 0px) + 4px)
+    );
+  mask-composite: intersect;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  body::before {
+    inset-inline-start: auto;
+    inset-inline-end: max(
+      var(--container-padding),
+      calc((100% - var(--container-max)) / 2 + var(--container-padding))
+    );
+    width: min(
+      var(--matrix-max-width),
+      calc(
+        (
+            min(100%, var(--container-max)) - 2 * var(--container-padding) -
+              var(--hero-column-gap)
+          ) *
+          0.6
+      )
+    );
+    opacity: 0.36;
+  }
 }
 
 /* Tipografia */
