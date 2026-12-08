@@ -36,6 +36,37 @@ node scripts/capture-previews.mjs
 
 O script grava as capturas em `public/previews`. Em caso de falha, uma captura anterior continua disponível. Sem captura, o card usa a imagem de reserva ou uma alternativa textual. Revise as imagens geradas e inclua-as no commit. As capturas são geradas localmente. Para demonstrações com tela de carregamento, use `previewWaitForHidden` com o seletor CSS que precisa desaparecer antes da captura.
 
+## Galeria de mídias
+
+1. No projeto Supabase destinado ao portfólio, execute
+   [`supabase/setup-media.sql`](supabase/setup-media.sql) no SQL Editor. Deixe
+   a Data API ativa para o schema `public`. O script cria a tabela
+   `media_items` e o bucket público `portfolio-media`.
+2. Configure a URL do projeto e a chave publicável nas variáveis da Vercel
+   para os ambientes que usarão a galeria e faça um novo deploy. Para rodar
+   localmente, use as mesmas variáveis em `.env.local`.
+
+   ```dotenv
+   SUPABASE_URL=https://SEU_PROJETO.supabase.co
+   SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+   ```
+
+3. Envie para `portfolio-media` os arquivos já liberados para divulgação.
+   Arquivos nesse bucket são públicos pelo link direto, mesmo sem um item
+   publicado na tabela. Para evitar downloads grandes, use imagens e capas
+   WebP comprimidas e vídeos curtos em MP4.
+4. Cadastre cada item no Table Editor. Use `image` ou `video` em `kind`
+   e informe `title`, `description` e `object_path`. Use o caminho dentro do
+   bucket, por exemplo `automarketing/demo.mp4`. Imagens precisam de
+   `alt_text`. Vídeos precisam de `cover_path` e aceitam `captions_path`
+   com legendas em WebVTT. Se a mídia estiver ligada a um projeto,
+   `project_id` recebe o ID de `data/projects.json`.
+5. Preencha `published_at` com a data e hora de publicação. A home mostra
+   até três itens publicados marcados com `featured`. A página `/midias`
+   organiza os publicados do mais recente para o mais antigo. As páginas
+   consultam o Supabase com revalidação de 60 segundos, sem novo deploy
+   para publicar cada mídia.
+
 ## Validação
 
 ```sh

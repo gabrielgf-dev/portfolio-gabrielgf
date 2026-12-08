@@ -1,6 +1,7 @@
 import Header from "@/components/Header/Header";
 import Hero from "@/components/Hero/Hero";
 import Projects from "@/components/Projects/Projects";
+import MediaHighlights from "@/components/Media/MediaHighlights";
 import Footer from "@/components/Footer/Footer";
 import styles from "./page.module.css";
 
@@ -21,6 +22,7 @@ export default function Home() {
       <main id="conteudo" tabIndex={-1}>
         <Hero />
         <Projects />
+        <MediaHighlights />
         <section
           id="sobre"
           className={`container ${styles.about}`}
