@@ -35,7 +35,11 @@ function publicFileUrl(origin: string, path: string) {
   return origin + bucketPath + encodedPath;
 }
 
-export async function getMedia(featuredOnly = false): Promise<MediaResult> {
+type MediaView = "gallery" | "featured" | "video-covers";
+
+export async function getMedia(
+  view: MediaView = "gallery"
+): Promise<MediaResult> {
   const projectUrl = process.env.SUPABASE_URL;
   const apiKey = process.env.SUPABASE_PUBLISHABLE_KEY;
   if (!projectUrl || !apiKey) {
@@ -47,8 +51,14 @@ export async function getMedia(featuredOnly = false): Promise<MediaResult> {
     const catalog = new URL("/rest/v1/media_items", origin);
     catalog.searchParams.set("select", columns);
     catalog.searchParams.set("order", "published_at.desc,id.asc");
-    if (featuredOnly) {
+    if (view === "featured") {
       catalog.searchParams.set("featured", "eq.true");
+    }
+    if (view === "video-covers") {
+      catalog.searchParams.set("kind", "eq.video");
+      catalog.searchParams.set("order", "featured.desc,published_at.desc,id.asc");
+    }
+    if (view !== "gallery") {
       catalog.searchParams.set("limit", "3");
     }
 

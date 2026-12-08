@@ -1,7 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
+import type { MediaItem } from "@/lib/media";
 import styles from "./MediaIntro.module.css";
 
-export default function MediaIntro({ gallery = false }: { gallery?: boolean }) {
+export default function MediaIntro({
+  gallery = false,
+  videos = []
+}: {
+  gallery?: boolean;
+  videos?: MediaItem[];
+}) {
   const Heading = gallery ? "h1" : "h2";
 
   return (
@@ -20,12 +28,25 @@ export default function MediaIntro({ gallery = false }: { gallery?: boolean }) {
           </Link>
         )}
       </div>
-      <div className={styles.scene} aria-hidden="true">
-        <div className={styles.sun} />
-        <div className={styles.sea} />
-        <div className={styles.foam} />
-        <div className={styles.shore} />
-      </div>
+      {videos.length > 0 && (
+        <ul className={styles.thumbnails} aria-label="Vídeos da galeria">
+          {videos.map((video) => (
+            <li key={video.id}>
+              <Link
+                className={styles.thumbnail}
+                href={`/midias#midia-${video.id}`}
+                aria-label={`Ver vídeo: ${video.title}`}
+              >
+                <span className={styles.frame}>
+                  <Image src={video.coverUrl} alt="" fill unoptimized />
+                  <span className={styles.play} aria-hidden="true" />
+                </span>
+                <span className={styles.videoTitle}>{video.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

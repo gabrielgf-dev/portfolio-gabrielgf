@@ -4,7 +4,11 @@ import MediaIntro from "./MediaIntro";
 import styles from "./Media.module.css";
 
 export default async function MediaHighlights() {
-  const { items } = await getMedia(true);
+  const [featured, videos] = await Promise.all([
+    getMedia("featured"),
+    getMedia("video-covers")
+  ]);
+  const images = featured.items.filter((item) => item.kind === "image");
 
   return (
     <section
@@ -12,10 +16,10 @@ export default async function MediaHighlights() {
       aria-labelledby="midias-titulo"
       className={`container ${styles.section}`}
     >
-      <MediaIntro />
-      {items.length > 0 && (
+      <MediaIntro videos={videos.items} />
+      {images.length > 0 && (
         <div className={`${styles.grid} ${styles.highlights}`}>
-          {items.map((item) => (
+          {images.map((item) => (
             <MediaCard key={item.id} item={item} preview />
           ))}
         </div>

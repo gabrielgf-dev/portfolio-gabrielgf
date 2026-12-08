@@ -61,9 +61,11 @@ O script grava as capturas em `public/previews`. Em caso de falha, uma captura a
    `alt_text`. Vídeos precisam de `cover_path` e aceitam `captions_path`
    com legendas em WebVTT. Se a mídia estiver ligada a um projeto,
    `project_id` recebe o ID de `data/projects.json`.
-5. Preencha `published_at` com a data e hora de publicação. A home mostra
-   até três itens publicados marcados com `featured`. A página `/midias`
-   organiza os publicados do mais recente para o mais antigo. As páginas
+5. Preencha `published_at` com a data e hora de publicação. O painel da home
+   mostra até três capas de vídeos publicados e dá prioridade aos marcados
+   com `featured`. As imagens que aparecem entre os três destaques mais
+   recentes seguem em cards abaixo do painel. A página `/midias` organiza os
+   itens publicados do mais recente para o mais antigo. As páginas
    consultam o Supabase com revalidação de 60 segundos, sem novo deploy
    para publicar cada mídia.
 

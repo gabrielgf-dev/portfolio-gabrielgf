@@ -1,16 +1,10 @@
 .intro {
-  --media-night: #100d13;
-  --media-sea: #29313d;
-  --media-shore: #654754;
-  --media-foam: #a58582;
-
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  overflow: hidden;
   border: var(--border-default);
   border-radius: var(--radius-lg);
-  background: var(--media-night);
-  box-shadow: 4px 4px 0 #30222c;
+  background: var(--bg);
+  box-shadow: var(--shadow-md);
 }
 
 .copy {
@@ -19,7 +13,6 @@
 
 .copy h1,
 .copy h2 {
-  max-inline-size: 13ch;
   margin: 0;
   font-size: clamp(2.25rem, 5.6vw, 4.5rem);
   line-height: 0.99;
@@ -51,108 +44,95 @@
   color: var(--on-accent);
 }
 
-.scene {
+.thumbnails {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0 var(--space-lg) var(--space-lg);
+  list-style: none;
+}
+
+.thumbnail {
+  display: block;
+  height: 100%;
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.thumbnail:hover {
+  border-color: var(--accent);
+}
+
+.frame {
   position: relative;
-  isolation: isolate;
-  min-block-size: clamp(176px, 34vw, 248px);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 66% 57%, #754a56, transparent 62%),
-    var(--media-night);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--bg);
 }
 
-.scene::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url("/matrix-tile.png") repeat center top / 24rem auto;
-  mask-image: linear-gradient(90deg, transparent, #000 30%, #000);
-  opacity: 0.34;
-  content: "";
+.frame img {
+  object-fit: cover;
 }
 
-.sun {
-  position: absolute;
-  inset-block-end: 45%;
-  inset-inline-start: 57%;
-  inline-size: clamp(78px, 18vw, 144px);
+.play {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
   aspect-ratio: 1;
-  background: linear-gradient(#ffe2a8 3%, #ffba92 66%, #9b5861);
-  clip-path: polygon(
-    32% 0, 68% 0, 68% 8%, 84% 8%, 84% 18%, 92% 18%, 92% 32%,
-    100% 32%, 100% 68%, 92% 68%, 92% 82%, 84% 82%, 84% 92%,
-    68% 92%, 68% 100%, 32% 100%, 32% 92%, 16% 92%, 16% 82%,
-    8% 82%, 8% 68%, 0 68%, 0 32%, 8% 32%, 8% 18%, 16% 18%,
-    16% 8%, 32% 8%
-  );
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--text);
 }
 
-.sea {
-  position: absolute;
-  inset: 53% 0 0;
-  border-block-start: 2px solid #ad7274;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 10px,
-      #8598a33b 10px 12px,
-      transparent 12px 16px
-    ),
-    linear-gradient(#3f4653, var(--media-sea) 70%);
-}
-
-.sea::before {
-  position: absolute;
-  inset: 0 12% 7% 43%;
-  background: repeating-linear-gradient(
-    to bottom,
-    #d49780a8 0 3px,
-    transparent 3px 10px
-  );
-  clip-path: polygon(38% 0, 67% 0, 80% 45%, 100% 100%, 0 100%, 25% 45%);
+.play::before {
+  border-block: 6px solid transparent;
+  border-inline-start: 10px solid currentColor;
+  margin-inline-start: 2px;
   content: "";
 }
 
-.foam,
-.shore {
-  position: absolute;
-  inset: 46% 0 0;
-  clip-path: polygon(
-    100% 12%, 88% 12%, 88% 20%, 77% 20%, 77% 31%, 65% 31%,
-    65% 44%, 53% 44%, 53% 57%, 39% 57%, 39% 72%, 22% 72%,
-    22% 84%, 10% 84%, 10% 94%, 0 94%, 0 100%, 100% 100%
-  );
+.videoTitle {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.foam {
-  background: var(--media-foam);
-}
-
-.shore {
-  inset-block-end: -5%;
-  transform: translateY(4px);
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 13px,
-      #d49b8122 13px 15px
-    ),
-    linear-gradient(#a17269, var(--media-shore) 60%, #352531);
-}
-
-@media (min-width: 768px) {
-  .intro {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: stretch;
+@media (min-width: 480px) {
+  .thumbnails:has(> :nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .copy {
-    align-self: center;
+  .thumbnails > :only-child {
+    max-inline-size: 26rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .intro:has(.thumbnails) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+
+  .intro:has(.thumbnails) .copy {
     padding-inline-end: var(--space-md);
   }
 
-  .scene {
-    min-block-size: 264px;
-    mask-image: linear-gradient(90deg, transparent, #000 23%);
+  .thumbnails {
+    padding: var(--space-lg);
+  }
+}
+
+@media (min-width: 1200px) {
+  .thumbnails:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
