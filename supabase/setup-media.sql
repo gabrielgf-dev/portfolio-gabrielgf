@@ -33,8 +33,8 @@ create policy "Read published portfolio media"
 
 insert into storage.buckets (id, name, public, allowed_mime_types)
 values (
-  'portfolio-media',
-  'portfolio-media',
+  'portfolio-gabrielgf-midias',
+  'portfolio-gabrielgf-midias',
   true,
   array['image/avif', 'image/webp', 'image/jpeg', 'image/png',
         'video/mp4', 'video/webm', 'text/vtt']

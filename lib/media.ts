@@ -26,7 +26,7 @@ type MediaResult =
   | { status: "ready"; items: MediaItem[] }
   | { status: "unconfigured" | "unavailable"; items: [] };
 
-const bucketPath = "/storage/v1/object/public/portfolio-media/";
+const bucketPath = "/storage/v1/object/public/portfolio-gabrielgf-midias/";
 const columns =
   "id,title,description,kind,object_path,cover_path,alt_text,captions_path,project_id";
 

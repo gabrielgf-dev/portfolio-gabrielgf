@@ -41,7 +41,7 @@ O script grava as capturas em `public/previews`. Em caso de falha, uma captura a
 1. No projeto Supabase destinado ao portfólio, execute
    [`supabase/setup-media.sql`](supabase/setup-media.sql) no SQL Editor. Deixe
    a Data API ativa para o schema `public`. O script cria a tabela
-   `media_items` e o bucket público `portfolio-media`.
+   `media_items` e o bucket público `portfolio-gabrielgf-midias`.
 2. Configure a URL do projeto e a chave publicável nas variáveis da Vercel
    para os ambientes que usarão a galeria e faça um novo deploy. Para rodar
    localmente, use as mesmas variáveis em `.env.local`.
@@ -51,7 +51,8 @@ O script grava as capturas em `public/previews`. Em caso de falha, uma captura a
    SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
 
-3. Envie para `portfolio-media` os arquivos já liberados para divulgação.
+3. Envie para `portfolio-gabrielgf-midias` os arquivos já liberados para
+   divulgação.
    Arquivos nesse bucket são públicos pelo link direto, mesmo sem um item
    publicado na tabela. Para evitar downloads grandes, use imagens e capas
    WebP comprimidas e vídeos curtos em MP4.
