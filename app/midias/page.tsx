@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import MediaCard from "@/components/Media/MediaCard";
+import MediaIntro from "@/components/Media/MediaIntro";
 import styles from "@/components/Media/Media.module.css";
 import { getMedia } from "@/lib/media";
 
 export const metadata: Metadata = {
-  title: "Mídias | Gabriel Goldoni Flores",
+  title: "Vídeos e conteúdo | Gabriel Goldoni Flores",
   description:
     "Imagens, vídeos e demonstrações produzidos por Gabriel Goldoni Flores."
 };
@@ -22,9 +23,7 @@ export default async function MediaPage() {
         tabIndex={-1}
         className={`container ${styles.section} ${styles.page}`}
       >
-        <div className={styles.heading}>
-          <h1>Mídias</h1>
-        </div>
+        <MediaIntro gallery />
         {items.length > 0 ? (
           <div className={styles.grid}>
             {items.map((item) => (

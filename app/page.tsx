@@ -11,6 +11,8 @@ const skills = {
   "Back-End": "Node.js, Express, REST API, JWT, CRUD, Axios e Multer",
   "Banco de dados": "SQL, PostgreSQL, SQLite e Supabase",
   "IA e automação": "Gemini API, Playwright, Node Cron e Sharp",
+  "Produção de conteúdo":
+    "Criação de vídeos e conteúdo visual para projetos, produtos e processos",
   "Ferramentas e práticas":
     "Git, GitHub, Vercel, npm, ESLint, Prettier, testes automatizados, armazenamento em nuvem e gerenciamento de variáveis de ambiente"
 };
@@ -21,8 +23,8 @@ export default function Home() {
       <Header />
       <main id="conteudo" tabIndex={-1}>
         <Hero />
-        <Projects />
         <MediaHighlights />
+        <Projects />
         <section
           id="sobre"
           className={`container ${styles.about}`}

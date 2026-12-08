@@ -18,10 +18,10 @@ export default function Header({
       </Link>
 
       <nav className={styles.nav} aria-label="Navegação principal">
-        <Link href={`${home}#projetos`}>Projetos</Link>
         <Link href="/midias" aria-current={onMediaPage ? "page" : undefined}>
-          Mídias
+          Vídeos e conteúdo
         </Link>
+        <Link href={`${home}#projetos`}>Projetos</Link>
         <Link href={`${home}#sobre`}>Sobre</Link>
         <a href="#contato">Contato</a>
       </nav>
