@@ -2,6 +2,7 @@ import Image from "next/image";
 import styles from "./ProjectCard.module.css";
 
 type ProjectCardProps = {
+  anchor: string;
   title: string;
   description: string;
   technologies: string[];
@@ -13,6 +14,7 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard({
+  anchor,
   title,
   description,
   technologies,
@@ -23,7 +25,10 @@ export default function ProjectCard({
   featured
 }: ProjectCardProps) {
   return (
-    <article className={`${styles.card} ${featured ? styles.featured : ""}`}>
+    <article
+      id={anchor}
+      className={`${styles.card} ${featured ? styles.featured : ""}`}
+    >
       <div className={styles.preview}>
         {image ? (
           <Image

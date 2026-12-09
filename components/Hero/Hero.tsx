@@ -31,9 +31,14 @@ export default function Hero() {
         <p className={styles.subtitle}>
           Desenvolvimento Web • Dados • Inteligência Artificial e Automação
         </p>
-        <a className={styles.action} href="#projetos">
-          Ver projetos
-        </a>
+        <div className={styles.actions}>
+          <a className={styles.action} href="#projetos">
+            Ver projetos
+          </a>
+          <a className={styles.mediaAction} href="#midias">
+            Vídeos e conteúdo
+          </a>
+        </div>
       </div>
       <Lighthouse />
     </section>

@@ -1,5 +1,5 @@
 .hero {
-  padding-block: clamp(48px, 7vw, 104px) var(--space-3xl);
+  padding-block: clamp(40px, 6vw, 88px) var(--space-xl);
   display: grid;
   align-items: center;
   gap: var(--space-xl);
@@ -27,15 +27,34 @@
   font-size: clamp(1rem, 2vw, 1.375rem);
 }
 
-.action {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.action,
+.mediaAction {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
   padding-inline: var(--space-lg);
   border-radius: var(--radius-full);
+  font-weight: 700;
+}
+
+.action {
   background: var(--accent);
   color: var(--on-accent);
-  font-weight: 700;
+}
+
+.mediaAction {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.mediaAction:hover {
+  background: var(--surface-strong);
 }
 
 .action:hover {

@@ -1,6 +1,7 @@
 import Header from "@/components/Header/Header";
 import Hero from "@/components/Hero/Hero";
 import Projects from "@/components/Projects/Projects";
+import MediaHighlights from "@/components/Media/MediaHighlights";
 import Footer from "@/components/Footer/Footer";
 import styles from "./page.module.css";
 
@@ -10,6 +11,8 @@ const skills = {
   "Back-End": "Node.js, Express, REST API, JWT, CRUD, Axios e Multer",
   "Banco de dados": "SQL, PostgreSQL, SQLite e Supabase",
   "IA e automação": "Gemini API, Playwright, Node Cron e Sharp",
+  "Produção de conteúdo":
+    "Criação de vídeos e conteúdo visual para projetos, produtos e processos",
   "Ferramentas e práticas":
     "Git, GitHub, Vercel, npm, ESLint, Prettier, testes automatizados, armazenamento em nuvem e gerenciamento de variáveis de ambiente"
 };
@@ -20,6 +23,7 @@ export default function Home() {
       <Header />
       <main id="conteudo" tabIndex={-1}>
         <Hero />
+        <MediaHighlights />
         <Projects />
         <section
           id="sobre"

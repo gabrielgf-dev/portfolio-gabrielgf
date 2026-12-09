@@ -1,0 +1,130 @@
+.section {
+  padding-block: var(--space-lg) var(--space-3xl);
+  scroll-margin-block-start: var(--space-md);
+}
+
+.page {
+  min-block-size: 55vh;
+}
+
+.content h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.grid {
+  display: grid;
+  margin-block-start: var(--space-xl);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  scroll-margin-block-start: var(--space-lg);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+}
+
+.frame video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-lg);
+  overflow-wrap: anywhere;
+}
+
+.content h3 {
+  font-size: var(--font-size-lg);
+}
+
+.content p,
+.empty {
+  color: var(--muted);
+}
+
+.empty {
+  margin-block: var(--space-xl) 0;
+}
+
+.content p {
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.content a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.content a {
+  margin-block-start: auto;
+}
+
+.content a:hover {
+  color: var(--accent-hover);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .highlights {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .highlights:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .highlights:has(> :nth-child(3)) {
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+  }
+}

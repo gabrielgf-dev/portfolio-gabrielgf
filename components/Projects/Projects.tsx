@@ -25,6 +25,7 @@ export default function Projects() {
             <ProjectCard
               key={project.id}
               {...project}
+              anchor={`projeto-${project.id}`}
               image={image}
               featured={index === 0}
             />
